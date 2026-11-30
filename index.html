@@ -12,7 +12,7 @@
       --text-main: #000000;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", sans-serif; }
+- { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", sans-serif; }
     
     body {
       background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
@@ -207,6 +207,7 @@
     .icon-podcasts { background: linear-gradient(180deg, #b066fe, #6300d8); }
     .icon-clock { background: #000000; }
     .icon-ethics { background: linear-gradient(180deg, #5856d6, #af52de); }
+    .icon-quiz { background: linear-gradient(180deg, #ff3b30, #ff9500); }
 
     .dock-bar {
       background: rgba(255, 255, 255, 0.45);
@@ -355,14 +356,19 @@
     .chat-status { font-size: 10px; color: #8e8e93; }
 
     .message-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
-    .bubble { max-width: 80%; padding: 10px 14px; border-radius: 18px; font-size: 13px; line-height: 1.4; word-break: break-all; }
+    .bubble { max-width: 82%; padding: 10px 14px; border-radius: 18px; font-size: 13px; line-height: 1.45; word-break: keep-all; }
     .bubble.me { align-self: flex-end; background-color: var(--accent-blue); color: white; border-bottom-right-radius: 4px; }
     .bubble.ghost { align-self: flex-start; background-color: #e9e9eb; color: #000; border-bottom-left-radius: 4px; }
+    .bubble.system-note {
+      align-self: center; background-color: rgba(0, 122, 255, 0.08); color: #3a3a3c;
+      font-size: 11px; text-align: center; border-radius: 12px; max-width: 92%; padding: 8px 12px;
+    }
 
     .choice-area { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid #e5e5ea; }
     .choice-btn {
       background: #ffffff; border: 1.5px solid var(--accent-blue); color: var(--accent-blue);
       padding: 10px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center;
+      line-height: 1.35;
     }
     .choice-btn:hover { background: var(--accent-blue); color: white; }
 
@@ -408,6 +414,101 @@
     }
     .virtue-title { font-size: 14px; font-weight: 700; color: #3a3a3c; margin-bottom: 4px; }
     .virtue-desc { font-size: 12px; color: #48484a; line-height: 1.4; }
+
+    /* --- 8. 이생규장전 퀴즈 앱 --- */
+    #quiz-app {
+      background: #f2f2f7;
+      padding: 16px;
+      overflow-y: auto;
+      justify-content: space-between;
+    }
+    .quiz-header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e5ea;
+      margin-bottom: 12px;
+    }
+    .quiz-header h2 { font-size: 17px; color: #1c1c1e; margin-bottom: 3px; }
+    .quiz-progress { font-size: 11px; color: #ff3b30; font-weight: 700; }
+    .quiz-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 12px;
+    }
+    .quiz-question {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1c1c1e;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-opt-btn {
+      background: #f9f9fb;
+      border: 1.5px solid #d1d1d6;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1c1c1e;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.35;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: #007aff;
+      background: #f0f7ff;
+    }
+    .quiz-opt-btn.correct {
+      background: #e8f8ed;
+      border-color: #34c759;
+      color: #1b6e32;
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background: #ffeceb;
+      border-color: #ff3b30;
+      color: #a81c14;
+    }
+    .quiz-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f2f2f7;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #3a3a3c;
+    }
+    .quiz-next-btn {
+      display: none;
+      width: 100%;
+      padding: 12px;
+      background: #007aff;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-result-box {
+      text-align: center;
+      padding: 20px 14px;
+    }
+    .quiz-score-badge {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ff3b30;
+      margin: 10px 0;
+    }
 
     /* 하단 홈 바 */
     .home-bar-area { height: 34px; display: flex; justify-content: center; align-items: center; cursor: pointer; background: white; }
@@ -509,6 +610,10 @@
               <div class="app-icon" onclick="openApp('ethics-app')">
                 <div class="icon-box icon-ethics">📜</div>
                 <span class="app-name">금오신화</span>
+              </div>
+              <div class="app-icon" onclick="openApp('quiz-app')">
+                <div class="icon-box icon-quiz">❓</div>
+                <span class="app-name">퀴즈</span>
               </div>
             </div>
           </div>
@@ -685,7 +790,9 @@
         </div>
         
         <div class="message-list" id="chatList">
-          <div class="bubble ghost">낭군님... 홍건적의 난으로 이승과 저승이 갈라지고 모든 것이 불타버린 그날 이후, 홀로 남겨진 제 영혼은 잠시도 낭군님을 잊은 적이 없습니다.</div>
+          <div class="bubble system-note">신축년 홍건적의 난 이후, 폐허가 된 송도 옛집의 깊은 밤</div>
+          <div class="bubble ghost">낭군님, 이 깊은 밤 홀로 등불을 밝히고 계시나요...</div>
+          <div class="bubble ghost">홍건적의 칼날 앞에 이승과 저승이 갈라지고 모든 것이 불타버린 그날 이후, 홀로 남겨진 제 영혼은 잠시도 낭군님을 잊은 적이 없사옵니다.</div>
         </div>
 
         <div class="choice-area" id="choiceArea"></div>
@@ -826,6 +933,23 @@
         </div>
       </div>
 
+      <!-- 8. 이생규장전 퀴즈 앱 -->
+      <div id="quiz-app" class="app-screen">
+        <div class="quiz-header">
+          <h2>❓ 이생규장전 문학 퀴즈</h2>
+          <div class="quiz-progress" id="quizProgress">문제 1 / 5</div>
+        </div>
+
+        <div id="quizBody" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+          </div>
+          <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuiz()">다음 문제로 이동</button>
+        </div>
+      </div>
+
     </div>
 
     <!-- 하단 홈 바 -->
@@ -858,6 +982,10 @@
       } else {
         statusBar.classList.remove('dark-mode');
         homeBar.classList.remove('dark');
+      }
+
+      if(appId === 'quiz-app') {
+        initQuiz();
       }
     }
 
@@ -908,137 +1036,336 @@
       document.getElementById('active-call-screen').style.display = 'none';
     }
 
-    /* --- 확장된 호흡과 스토리성 티키타카 미연시 대화 --- */
+    /* --- 확장된 호흡과 스토리성 티키타카 미연시 대화 (5단계 심화 서사 + 3가지 멀티 엔딩) --- */
     let chatStage = 1;
+    let affectionScore = 0;
 
     function setTypingStatus(isTyping) {
       const statusEl = document.getElementById('chatStatus');
       statusEl.textContent = isTyping ? "최낭자가 입력 중..." : "달빛 아래 접속 중...";
     }
 
+    function appendBubble(type, content, isHtml = false) {
+      const chatList = document.getElementById('chatList');
+      const div = document.createElement('div');
+      div.className = `bubble ${type}`;
+      if (isHtml) {
+        div.innerHTML = content;
+      } else {
+        div.textContent = content;
+      }
+      chatList.appendChild(div);
+      chatList.scrollTop = chatList.scrollHeight;
+    }
+
+    function playGhostSequence(messages, nextStage) {
+      let delay = 900;
+      messages.forEach((msg, idx) => {
+        setTimeout(() => {
+          setTypingStatus(true);
+        }, delay - 700);
+
+        setTimeout(() => {
+          setTypingStatus(false);
+          if (typeof msg === 'object') {
+            appendBubble(msg.type, msg.text, msg.isHtml || false);
+          } else {
+            appendBubble('ghost', msg);
+          }
+
+          if (idx === messages.length - 1) {
+            chatStage = nextStage;
+            renderStepChoices();
+          }
+        }, delay);
+
+        delay += 2200;
+      });
+    }
+
     function renderStepChoices() {
       const choiceArea = document.getElementById('choiceArea');
       if (chatStage === 1) {
         choiceArea.innerHTML = `
-          <button class="choice-btn" onclick="handleChatChoice(1, '환청처럼 들려 밤마다 잠을 이룰 수 없소. 제발 내 곁으로 와주오.')">1. 환청처럼 들려 잠을 잘 수가 없소. 내 곁으로 와주오.</button>
-          <button class="choice-btn" onclick="handleChatChoice(2, '비록 귀신이 되었을지라도 낭자와 나누었던 옛기억에 눈물만 흐르는구려.')">2. 귀신이 되었을지라도 옛기억에 눈물만 흐르는구려.</button>
+          <button class="choice-btn" onclick="handleChatChoice(1, '매일 밤 그대 목소리가 환청처럼 들려 잠을 이룰 수 없었소. 제발 내 곁으로 와주오.')">1. 매일 밤 그대 목소리가 들려 잠을 못 이뤘소. 내 곁으로 와주오.</button>
+          <button class="choice-btn" onclick="handleChatChoice(2, '비록 귀신이 되었을지라도 담장 너머 시를 주고받던 옛기억에 눈물만 흐르는구려.')">2. 귀신이 되었을지라도 담장 너머 시를 나누던 옛기억에 눈물만 흐르오.</button>
+        `;
+      } else if (chatStage === 2) {
+        choiceArea.innerHTML = `
+          <button class="choice-btn" onclick="handleChatChoice(3, '기왓장에 시를 묶어 던지던 밤과 그넷줄을 타고 담을 넘던 그 설렘을 어찌 잊겠소.')">1. 기왓장에 시를 묶어 던지고 그넷줄을 타고 담을 넘던 밤을 어찌 잊겠소.</button>
+          <button class="choice-btn" onclick="handleChatChoice(4, '부친의 반대로 울주 땅으로 쫓겨났을 때도 내 마음은 오직 송도의 그대에게 있었소.')">2. 울주 땅으로 쫓겨났을 때도 내 마음은 오직 송도의 그대에게 있었소.</button>
         `;
       } else if (chatStage === 3) {
         choiceArea.innerHTML = `
-          <button class="choice-btn" onclick="handleChatChoice(3, '암 그렇고말고, 남은 세월 비록 험난해도 부부의 연을 깊이 이어가자.')">1. 남은 세월 비록 험난해도 부부의 연을 깊이 이어가자.</button>
-          <button class="choice-btn" onclick="handleChatChoice(4, '아니다, 음양의 도리에 어긋나니 이제 그만 저승으로 떠나거라.')">2. 음양의 도리에 어긋나니 이제 저승으로 떠나라.</button>
+          <button class="choice-btn" onclick="handleChatChoice(5, '암 그렇고말고, 남은 세월 비록 험난해도 부부의 연을 깊이 이어가자.')">1. 암 그렇고말고, 남은 세월 비록 험난해도 부부의 연을 깊이 이어가자.</button>
+          <button class="choice-btn" onclick="handleChatChoice(6, '음양의 도리에 어긋난다 한들 그대 없는 세상이 내게 무슨 의미가 있겠소.')">2. 음양의 도리에 어긋난다 한들 그대 없는 세상이 내게 무슨 의미가 있겠소.</button>
+        `;
+      } else if (chatStage === 4) {
+        choiceArea.innerHTML = `
+          <button class="choice-btn" onclick="handleChatChoice(7, '그대가 일러준 개성 산골짜기 바위 틈에서 부모님 유골과 재물을 모두 수습했소.')">1. 개성 산골짜기에서 양친의 유골과 재물을 수습해 예를 다해 장사 지냈소.</button>
+          <button class="choice-btn" onclick="handleChatChoice(8, '재물보다 귀한 것은 매일 밤 그대와 마주 앉아 옥루춘곡을 읊조리는 지금 이 순간이오.')">2. 재물보다 귀한 것은 그대와 마주 앉아 시를 읊조리는 지금 이 순간이오.</button>
         `;
       } else if (chatStage === 5) {
         choiceArea.innerHTML = `
-          <button class="choice-btn" onclick="handleChatChoice(5, '그대의 손을 잡은 이상, 내 남은 삶은 오직 그대만을 위해 바치겠소.')">1. 내 남은 삶은 오직 그대만을 위해 바치겠소.</button>
-          <button class="choice-btn" onclick="handleChatChoice(6, '이런 기적이 계속될 수 있다면 하늘에 감사하며 살겠소.')">2. 이 기적이 계속되기를 하늘에 간절히 빌겠소.</button>
+          <button class="choice-btn" onclick="handleChatChoice(9, '저승의 명수가 다했다니 믿을 수 없소! 차라리 나와 함께 황천길로 떠납시다.')">1. 저승의 명수가 다했다니 믿을 수 없소! 차라리 함께 황천길로 떠납시다.</button>
+          <button class="choice-btn" onclick="handleChatChoice(10, '그대의 마지막 부탁대로 남은 생을 견디며 우리 사랑을 시로 남기겠소.')">2. 그대의 마지막 부탁대로 남은 생을 견디며 우리 사랑을 시로 남기겠소.</button>
+          <button class="choice-btn" onclick="handleChatChoice(11, '아직 못 다한 정이 너무 많소. 단 하루라도 더 내 품에 머물러 주오.')">3. 아직 못 다한 정이 너무 많소. 단 하루라도 더 내 품에 머물러 주오.</button>
         `;
       }
     }
 
     function handleChatChoice(choiceNum, myText) {
-      const chatList = document.getElementById('chatList');
       const choiceArea = document.getElementById('choiceArea');
       choiceArea.innerHTML = '';
+      appendBubble('me', myText);
 
-      // 내 메시지 출력
-      const myBubble = document.createElement('div');
-      myBubble.className = 'bubble me';
-      myBubble.textContent = myText;
-      chatList.appendChild(myBubble);
-      chatList.scrollTop = chatList.scrollHeight;
-
-      // 1분(약 60초)의 호흡을 고려하여 자연스럽게 대화가 깊어지도록 순차 지연 타임라인 구성
       if (chatStage === 1) {
-        setTypingStatus(true);
-        setTimeout(() => {
-          setTypingStatus(false);
-          const g1 = document.createElement('div');
-          g1.className = 'bubble ghost';
-          g1.textContent = (choiceNum === 1) 
-            ? "낭군님... 제 넋이 이승을 떠돌며 오직 낭군님만을 연모하여 이렇게 찾아왔습니다. 우리가 함께 거닐던 복사꽃담 아래를 기억하시나요?" 
-            : "두려우신가요... 제 참혹한 죽음이 원망스러우신가요. 허나 제 영혼은 오직 낭군님을 향한 애틋한 연정 하나로 이승의 문을 건너왔습니다.";
-          chatList.appendChild(g1);
-          chatList.scrollTop = chatList.scrollHeight;
+        if (choiceNum === 1) affectionScore += 2;
+        else affectionScore += 1;
 
-          setTypingStatus(true);
-          setTimeout(() => {
-            setTypingStatus(false);
-            const g2 = document.createElement('div');
-            g2.className = 'bubble ghost';
-            g2.textContent = "황천길을 건너는 동안에도 낭군님과 시를 짓던 기억만이 제 유일한 위안이었습니다. 다시 그 시절로 돌아갈 수만 있다면오...";
-            chatList.appendChild(g2);
-            chatList.scrollTop = chatList.scrollHeight;
+        const seq = (choiceNum === 1)
+          ? [
+              "낭군님... 제 넋이 이승을 떠돌며 오직 낭군님만을 연모하여 이렇게 찾아왔사옵니다.",
+              "우리가 처음 눈을 맞추던 선죽교 부근, 복사꽃과 오얏꽃이 만발하던 그 담장 아래를 기억하시나요?",
+              "그날 낭군님께서 버드나무 아래 서서 읊으시던 시 한 수가 제 평생의 운명을 바꾸어 놓았지요."
+            ]
+          : [
+              "두려우신가요... 흉적의 칼날 앞에 절개를 지키다 쓰러진 제 처지가 원망스러우신가요.",
+              "허나 기왓장에 붉은 종이를 묶어 담장 너머로 시를 주고받던 그 시절의 기억이 제 영혼을 붙들어 주었습니다.",
+              "살아서는 백년가약을 맺었으나 난리 속에 생이별했으니, 이대로는 눈을 감을 수가 없었사옵니다."
+            ];
+        playGhostSequence(seq, 2);
 
-            setTypingStatus(true);
-            setTimeout(() => {
-              setTypingStatus(false);
-              const g3 = document.createElement('div');
-              g3.className = 'bubble ghost';
-              g3.textContent = "비록 산 자와 죽은 자의 길이 다르다 하나, 낭군님께서 저를 진정으로 품어주신다면 남은 세월 세상의 비난 따위 두렵지 않사옵니다. 제 손을 잡아 주시겠습니까?";
-              chatList.appendChild(g3);
-              chatList.scrollTop = chatList.scrollHeight;
+      } else if (chatStage === 2) {
+        if (choiceNum === 3) affectionScore += 2;
+        else affectionScore += 1;
 
-              chatStage = 3;
-              renderStepChoices();
-            }, 3000);
-          }, 3000);
-        }, 2000);
+        const seq = (choiceNum === 3)
+          ? [
+              "호호, 낭군님께서 바구니를 타고 담을 넘으실 때 제가 얼마나 가슴을 졸였는지 아시나요?",
+              "향아를 시켜 그넷줄을 당기면서도, 낭군님의 글재주와 기개에 이미 제 마음은 온통 낭군님 것이었답니다."
+            ]
+          : [
+              "낭군님께서 아버님의 엄명으로 영남 땅으로 떠나셨을 때, 저 역시 상사병으로 몸져누워 사경을 헤매었지요.",
+              "그래도 끝내 부모님을 설득해 정식으로 혼례를 올렸던 그날의 기쁨을 어찌 잊을 수 있겠사옵니까."
+            ];
+        seq.push("비록 지금 제 몸은 차가운 넋이 되었사오나, 낭군님께서 허락하신다면 예전처럼 부부의 연을 이어가고 싶사옵니다. 세상의 시선이 두렵지 않으신가요?");
+        playGhostSequence(seq, 3);
 
       } else if (chatStage === 3) {
-        setTypingStatus(true);
-        setTimeout(() => {
-          setTypingStatus(false);
-          const g4 = document.createElement('div');
-          g4.className = 'bubble ghost';
-          g4.textContent = (choiceNum === 3)
-            ? "아, 낭군님의 그 말씀을 들으니 흩어졌던 제 넋이 온전히 꽃처럼 피어나는 듯합니다. 오늘 밤은 달빛도 우리를 축복해 주는군요."
-            : "낭군님께서 그리 말씀하시니 제 마음이 한없이 아려옵니다... 허나 저 역시 낭군님을 두고 홀로 떠날 수 없는 사정이 있사옵니다.";
-          chatList.appendChild(g4);
-          chatList.scrollTop = chatList.scrollHeight;
+        if (choiceNum === 5) affectionScore += 2;
+        else affectionScore += 2;
 
-          setTypingStatus(true);
-          setTimeout(() => {
-            setTypingStatus(false);
-            const g5 = document.createElement('div');
-            g5.className = 'bubble ghost';
-            g5.textContent = "앞으로 수년 동안 우리는 세상의 눈을 피해 깊은 정을 나누게 될 것입니다. 비록 비극의 그늘이 드리워져 있다 해도 지금 이 순간만큼은 진실로 행복할 거예요.";
-            chatList.appendChild(g5);
-            chatList.scrollTop = chatList.scrollHeight;
+        const seq = [
+          "아, 낭군님의 그 한마디에 흩어졌던 제 혼백이 다시금 온기를 되찾는 듯합니다.",
+          "사실 제가 돌아온 데에는 또 하나의 간절한 이유가 있사옵니다. 난리 통에 미처 수습하지 못한 양가 부모님의 유골과 집안의 금은보화를 낭군님께 알려드려야 하니까요.",
+          "그동안 인간 세상의 일을 잠시 잊고, 우리 둘만의 은밀하고도 행복한 세월을 함께 보냅시다."
+        ];
+        playGhostSequence(seq, 4);
 
-            chatStage = 5;
-            renderStepChoices();
-          }, 3500);
-        }, 2500);
+      } else if (chatStage === 4) {
+        if (choiceNum === 7) affectionScore += 1;
+        else affectionScore += 2;
+
+        const seq = [
+          { type: 'system-note', text: '어느덧 꿈결 같은 세 해가 흐르고, 깊어가는 가을밤 달빛이 유난히 서늘해졌다.' },
+          "낭군님... 오늘 밤은 달빛이 유독 차갑게 느껴지지 않으신가요?",
+          "이승과 저승의 법도는 지엄하여, 삼생의 인연이 다한 혼령은 더 이상 인간 세상에 머물 수 없다고 하옵니다.",
+          "옥황상제의 부름이 내려와 이제는 정녕 낭군님 곁을 떠나야 할 시간이 다가왔사옵니다... 부디 저를 원망하지 마소서."
+        ];
+        playGhostSequence(seq, 5);
 
       } else if (chatStage === 5) {
         setTypingStatus(true);
         setTimeout(() => {
           setTypingStatus(false);
-          const endingBubble = document.createElement('div');
-          endingBubble.className = 'bubble ghost';
 
-          if (choiceNum === 5) {
-            endingBubble.innerHTML = "✨ <b>[엔딩 A: 영원히 지지 않는 복사꽃의 연인]</b><br>낭군님의 맹세에 최씨는 감격의 눈물을 흘리며 품에 안겼습니다. 비록 저승의 법도가 다가온다 하여도 두 사람의 영원한 사랑은 금오신화의 영원한 전설로 이승에 깊이 각인되었습니다.";
+          if (choiceNum === 9) {
+            appendBubble('ghost', "낭군님... 저 역시 낭군님 없는 저승길은 한 걸음도 내딛기 두렵사옵니다. 그리 간절히 원하신다면 저승에서도 부부의 연을 이어가겠사옵니다.");
+            setTimeout(() => {
+              appendBubble('ghost', "✨ <b>[엔딩 A: 생사를 초월한 삼생의 연인 (원작 결말)]</b><br>최씨가 눈물을 흘리며 밤안개 속으로 자취를 감춘 뒤, 이생은 그녀의 유골을 거두어 부모님 곁에 정성껏 묻어주었습니다. 이후 이생 역시 최씨를 그리워하다 몇 달 만에 병을 얻어 세상을 떠났으니, 두 사람은 저승에서 영원히 다시 만나 복사꽃 아래 시를 읊조렸습니다.", true);
+              choiceArea.innerHTML = `<button class="choice-btn" onclick="resetChat()">처음부터 다시 대화하기</button>`;
+            }, 2200);
+
+          } else if (choiceNum === 10) {
+            appendBubble('ghost', "고맙사옵니다, 낭군님. 낭군님의 붓끝에서 피어날 우리의 이야기는 천년이 지나도 사람들의 가슴속에 살아 숨 쉴 것입니다.");
+            setTimeout(() => {
+              appendBubble('ghost', "✨ <b>[엔딩 B: 먹빛으로 영원히 남은 사랑]</b><br>최씨가 떠난 빈방에서 이생은 벼루에 먹을 갈아 두 사람이 주고받은 시와 애절한 사연을 한 자 한 자 기록으로 남겼습니다. 비록 육신은 갈라졌으나 문학 속에 영원히 봉인된 두 사람의 사랑은 금오신화의 불멸의 전설이 되었습니다.", true);
+              choiceArea.innerHTML = `<button class="choice-btn" onclick="resetChat()">처음부터 다시 대화하기</button>`;
+            }, 2200);
+
           } else {
-            endingBubble.innerHTML = "✨ <b>[엔딩 B: 황혼의 안개 속으로]</b><br>하늘이 허락한 기적 같은 시간 속에서 두 사람은 매일 밤 시를 읊으며 서로의 상처를 보듬었습니다. 시간이 흘러 이별의 시각이 다가왔을 때, 두 사람의 얼굴에는 슬픔 대신 깊은 평온이 깃들었습니다.";
+            appendBubble('ghost', "하늘의 명을 어길 수는 없사오나, 낭군님의 뜨거운 눈물이 닿아 새벽닭이 울기 전까지 단 한 시진만 더 곁에 머물게 되었사옵니다.");
+            setTimeout(() => {
+              appendBubble('ghost', "✨ <b>[엔딩 C: 새벽별이 질 때까지의 마지막 입맞춤]</b><br>은하수가 기울고 먼 산사에서 새벽종이 울릴 때까지, 두 사람은 서로의 손을 꼭 잡은 채 마지막 시를 화답했습니다. 여명이 밝아오며 최씨의 모습이 꽃잎처럼 흩어졌을 때, 이생의 손바닥에는 따뜻한 복사꽃 향기만이 남아 있었습니다.", true);
+              choiceArea.innerHTML = `<button class="choice-btn" onclick="resetChat()">처음부터 다시 대화하기</button>`;
+            }, 2200);
           }
-          chatList.appendChild(endingBubble);
-          chatList.scrollTop = chatList.scrollHeight;
-          choiceArea.innerHTML = `<button class="choice-btn" onclick="resetChat()">처음부터 다시 대화하기</button>`;
-        }, 3000);
+        }, 1800);
       }
     }
 
     function resetChat() {
       const chatList = document.getElementById('chatList');
-      chatList.innerHTML = `<div class="bubble ghost">낭군님... 홍건적의 난으로 이승과 저승이 갈라지고 모든 것이 불타버린 그날 이후, 홀로 남겨진 제 영혼은 잠시도 낭군님을 잊은 적이 없습니다.</div>`;
+      chatList.innerHTML = `
+        <div class="bubble system-note">신축년 홍건적의 난 이후, 폐허가 된 송도 옛집의 깊은 밤</div>
+        <div class="bubble ghost">낭군님, 이 깊은 밤 홀로 등불을 밝히고 계시나요...</div>
+        <div class="bubble ghost">홍건적의 칼날 앞에 이승과 저승이 갈라지고 모든 것이 불타버린 그날 이후, 홀로 남겨진 제 영혼은 잠시도 낭군님을 잊은 적이 없사옵니다.</div>
+      `;
       chatStage = 1;
+      affectionScore = 0;
       document.getElementById('chatStatus').textContent = "달빛 아래 접속 중...";
       renderStepChoices();
     }
 
     renderStepChoices();
+
+    /* --- 이생규장전 퀴즈 앱 데이터 및 로직 --- */
+    const quizData = [
+      {
+        q: "1. 《이생규장전(李生窺墻傳)》의 제목에서 '규장(窺墻)'이 뜻하는 본래 의미는 무엇인가요?",
+        options: [
+          "담장 너머를 몰래 엿보다",
+          "달빛 아래에서 거문고를 타다",
+          "전쟁터에서 맹세를 지키다",
+          "저승의 문을 두드리다"
+        ],
+        answer: 0,
+        explanation: "'규장(窺墻)'은 '담장 너머를 엿본다'는 뜻으로, 주인공 이생이 국학에 다니다가 최씨 낭자의 집 담장 안을 엿보며 사랑이 시작된 사건을 가리킵니다."
+      },
+      {
+        q: "2. 《이생규장전》이 수록된 김시습의 한문 소설집이자, 우리나라 최초의 한문 소설집으로 평가받는 작품집은 무엇인가요?",
+        options: [
+          "어우야담(於于野談)",
+          "금오신화(金鰲新話)",
+          "구운몽(九雲夢)",
+          "패관잡기(稗官雜記)"
+        ],
+        answer: 1,
+        explanation: "매월당 김시습이 경주 금오산에서 지은 《금오신화》에는 〈만복사저포기〉, 〈이생규장전〉, 〈취유부벽정기〉, 〈남염부주지〉, 〈용궁부연록〉 등 5편이 실려 있습니다."
+      },
+      {
+        q: "3. 작중 이생과 최씨 낭자가 두 번째로 이별하게 되는 결정적인 역사적 배경은 무엇인가요?",
+        options: [
+          "임진왜란",
+          "병자호란",
+          "홍건적의 난(신축년 난리)",
+          "무신정변"
+        ],
+        answer: 2,
+        explanation: "고려 공민왕 10년(1361년, 신축년)에 일어난 홍건적의 침입으로 개경이 함락되면서 최씨 낭자는 정절을 지키려다 흉적의 칼에 목숨을 잃습니다."
+      },
+      {
+        q: "4. 귀신이 되어 돌아온 최씨 낭자가 이생과 함께 가장 먼저 실천한 유교적 덕목은 무엇인가요?",
+        options: [
+          "과거에 급제하여 벼슬길에 오름",
+          "양가 부모님의 유골을 거두어 장례를 치름",
+          "홍건적 잔당을 직접 토벌함",
+          "전국 명산을 유람하며 기행문을 남김"
+        ],
+        answer: 1,
+        explanation: "최씨는 난리 중 흩어진 양가 부모님의 유골 위치를 알려주어 이생과 함께 극진히 장사를 치렀는데, 이는 당대 중시된 '효(孝)'의 실천을 보여줍니다."
+      },
+      {
+        q: "5. 《이생규장전》의 결말 구조와 주제 의식에 대한 설명으로 가장 적절한 것은?",
+        options: [
+          "이생이 새로운 인연을 만나 행복한 가정을 꾸린다.",
+          "최씨가 환생하여 두 사람이 부귀영화를 누린다.",
+          "비극적 결말(이별과 죽음)을 통해 죽음마저 초월한 애정의 숭고함을 부각한다.",
+          "이생이 불교에 귀의하여 속세의 인연을 모두 부정한다."
+        ],
+        answer: 2,
+        explanation: "《금오신화》의 작품들은 당시의 비극적 세계관과 비현실적 설정을 결합하여, 현실의 제약을 뛰어넘는 인간의 진실한 정(情)과 비극미를 깊이 있게 형상화했습니다."
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function initQuiz() {
+      currentQuizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const progressEl = document.getElementById('quizProgress');
+      const bodyEl = document.getElementById('quizBody');
+
+      if (currentQuizIdx >= quizData.length) {
+        progressEl.textContent = "퀴즈 완료!";
+        let comment = "";
+        if (quizScore === 5) comment = "완벽합니다! 김시습 선생도 감탄할 《이생규장전》 전문가시네요.";
+        else if (quizScore >= 3) comment = "훌륭합니다! 작품의 핵심 서사와 문학사적 의의를 잘 이해하고 계십니다.";
+        else comment = "아쉽네요! 메모장과 금오신화 앱을 둘러본 뒤 다시 도전해 보세요.";
+
+        bodyEl.innerHTML = `
+          <div class="quiz-card quiz-result-box">
+            <div style="font-size: 36px;">🎓</div>
+            <div style="font-size: 15px; font-weight: 700; margin-top: 8px;">최종 점수</div>
+            <div class="quiz-score-badge">${quizScore} / ${quizData.length}</div>
+            <p style="font-size: 12.5px; color: #3a3a3c; line-height: 1.5; margin-top: 8px;">${comment}</p>
+          </div>
+          <button class="quiz-next-btn" style="display: block;" onclick="initQuiz()">퀴즈 다시 풀기</button>
+        `;
+        return;
+      }
+
+      const item = quizData[currentQuizIdx];
+      progressEl.textContent = `문제 ${currentQuizIdx + 1} / ${quizData.length}`;
+      quizAnswered = false;
+
+      bodyEl.innerHTML = `
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-question">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, idx) => `
+              <button class="quiz-opt-btn" id="quizOpt${idx}" onclick="selectQuizOption(${idx})">${idx + 1}. ${opt}</button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+        <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuiz()">
+          ${currentQuizIdx === quizData.length - 1 ? "결과 확인하기" : "다음 문제로 이동"}
+        </button>
+      `;
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = quizData[currentQuizIdx];
+      const feedbackEl = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`quizOpt${idx}`);
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      if (selectedIdx === item.answer) {
+        quizScore++;
+        feedbackEl.innerHTML = `<strong>⭕ 정답입니다!</strong><br>${item.explanation}`;
+      } else {
+        feedbackEl.innerHTML = `<strong>❌ 오답입니다.</strong><br>${item.explanation}`;
+      }
+
+      feedbackEl.style.display = 'block';
+      nextBtn.style.display = 'block';
+    }
+
+    function nextQuiz() {
+      currentQuizIdx++;
+      renderQuizQuestion();
+    }
   </script>
 </body>
 </html>
